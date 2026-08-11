@@ -1,0 +1,11 @@
+{
+  "name": "codemike-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CodeMike independent design and engineering studio website",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  }
+}

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeMike — Independent Design &amp; Engineering Studio</title>
+  <meta name="description" content="CodeMike is an independent studio crafting brands, products, and the systems that connect them — bold ideas, shipped with quiet precision.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="logo-mark" viewBox="0 0 48 48"><path fill="currentColor" d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></symbol>
+    <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.9l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.94L12 2.5z"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 2.75c2.6 2.3 4 5.8 4 9.25s-1.4 6.95-4 9.25c-2.6-2.3-4-5.8-4-9.25s1.4-6.95 4-9.25zM2.75 12h18.5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+    <symbol id="circle-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="menu-grid" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="page-loader" id="page-loader" aria-live="polite">
+    <div class="loader-center">
+      <div class="loader-brand"><svg><use href="#logo-mark"/></svg><span>CodeMike</span></div>
+      <p>Bold ideas, shipped with quiet precision.</p>
+    </div>
+    <div class="loader-progress">
+      <div class="loader-track"><span id="loader-fill"></span></div>
+      <div class="loader-meta"><span>Loading</span><span id="loader-count">000</span></div>
+    </div>
+  </div>
+
+  <header class="site-header intro-reveal" style="--intro-delay:150ms">
+    <div class="shell header-inner">
+      <button class="brand scroll-link" data-target="home" aria-label="CodeMike, back to top">
+        <svg><use href="#logo-mark"/></svg><span>CodeMike</span>
+      </button>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <ul>
+          <li><button class="scroll-link" data-target="home" aria-current="page">Home</button></li>
+          <li><button class="scroll-link" data-target="works">Work</button></li>
+          <li><button class="scroll-link" data-target="services">Services <span class="caret">▾</span></button></li>
+          <li><button class="scroll-link" data-target="about">Studio</button></li>
+          <li><button class="scroll-link" data-target="careers">Careers</button></li>
+          <li><button class="open-contact">Contact</button></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <div class="clock-chip"><span>Local time</span><strong class="live-time">9:41am</strong><i>•</i><b class="live-date">12 March, 2025</b></div>
+        <button class="menu-button" id="menu-open" aria-label="Open menu" aria-expanded="false">
+          <span><svg><use href="#menu-grid"/></svg><em>Menu</em></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="liquid-reveal" id="liquid-reveal">
+        <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/lumora-e8b711fc68/hero/after.jpg" alt="A minimal architectural interior" fetchpriority="high">
+        <canvas id="liquid-canvas" aria-hidden="true"></canvas>
+      </div>
+      <div class="hero-vignette"></div>
+      <div class="hero-watermark intro-reveal" style="--intro-delay:300ms">CODEMIKE</div>
+
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow intro-reveal" style="--intro-delay:200ms"><i></i>Independent Studio</div>
+          <h1 class="hero-title">
+            <span class="line-clip"><span class="intro-line" style="--intro-delay:250ms">Bold ideas,</span></span>
+            <span class="line-clip"><span class="intro-line" style="--intro-delay:370ms">shipped with</span></span>
+            <span class="line-clip"><span class="intro-line" style="--intro-delay:490ms">quiet precision</span></span>
+          </h1>
+          <div class="rating intro-reveal" style="--intro-delay:650ms">
+            <span class="stars" aria-label="Five stars">
+              <svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg>
+            </span>
+            <span>200+ brands shipped</span>
+          </div>
+          <div class="hero-ctas intro-reveal" style="--intro-delay:750ms">
+            <button class="pill pill-dark open-contact"><span>Let's Talk</span><i><svg><use href="#arrow-up-right"/></svg></i></button>
+            <button class="pill pill-outline scroll-link" data-target="works"><span>View Work</span></button>
+          </div>
+        </div>
+
+        <aside class="hero-side">
+          <div class="hero-card intro-reveal" style="--intro-delay:400ms" id="hero-card">
+            <div class="hero-card-row">
+              <div class="hero-card-mark"><svg><use href="#logo-mark"/></svg></div>
+              <div class="hero-card-copy">
+                <div class="carousel-slot" id="carousel-slot">
+                  <small>Conversion design</small>
+                  <strong>Crafted to convert.</strong>
+                </div>
+                <div class="carousel-controls">
+                  <div class="carousel-dots" id="carousel-dots"><i class="active"></i><i></i><i></i></div>
+                  <div>
+                    <button id="carousel-prev" aria-label="Previous slide"><svg><use href="#arrow-right"/></svg></button>
+                    <button id="carousel-next" aria-label="Next slide"><svg><use href="#arrow-right"/></svg></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="partners intro-reveal" id="partners" style="--intro-delay:550ms">
+            <p>Trusted by</p>
+            <ul>
+              <li><svg><use href="#circle-dot"/></svg>Kaido</li><li><svg><use href="#circle-dot"/></svg>Northpeak</li>
+              <li><svg><use href="#circle-dot"/></svg>Vellum</li><li><svg><use href="#circle-dot"/></svg>Orbit</li>
+              <li><svg><use href="#circle-dot"/></svg>Brightline</li><li><svg><use href="#circle-dot"/></svg>Cobalt</li>
+              <li><svg><use href="#circle-dot"/></svg>Mesa</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      <div class="shell hero-status intro-reveal" style="--intro-delay:900ms">
+        <span>Working since 2014</span><span>Remote-first, worldwide</span><span>Scroll to explore <b>↓</b></span>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="shell about-grid">
+        <div class="about-visual">
+          <svg class="giant-globe"><use href="#globe"/></svg>
+          <div class="eyebrow reveal"><i></i>The Studio</div>
+          <div class="distributed reveal"><svg><use href="#globe"/></svg><span>A distributed team building across every time zone.</span></div>
+        </div>
+        <div class="about-statement">
+          <h2 class="word-reveal" data-word-reveal>We partner with ambitious teams to ship <span>digital products, brand systems, and the strategy that holds them together.</span></h2>
+          <div class="about-footer reveal">
+            <div class="social-block"><small>Find us online</small><div>
+              <a class="social accent" href="#social" aria-label="X / Twitter">X</a>
+              <a class="social" href="#social" aria-label="Behance"><svg><use href="#circle-dot"/></svg></a>
+              <a class="social" href="#social" aria-label="Dribbble"><svg><use href="#circle-dot"/></svg></a>
+            </div></div>
+            <a class="pill pill-outline scroll-link" href="#about" data-target="about"><span>About Us</span><i><svg><use href="#arrow-right"/></svg></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="create-band" aria-label="We build better">
+      <ul class="shell">
+        <li class="reveal" style="--delay:0ms"><div class="create-tile tile-light">We</div></li>
+        <li class="reveal" style="--delay:120ms"><div class="create-tile tile-accent">Build</div></li>
+        <li class="reveal" style="--delay:240ms"><div class="create-tile tile-dark"><svg><use href="#arrow-right"/></svg></div></li>
+        <li class="reveal" style="--delay:360ms"><div class="create-tile tile-ghost">Better</div></li>
+      </ul>
+    </section>
+
+    <section class="portfolio" id="works">
+      <div class="shell portfolio-inner">
+        <div class="portfolio-heading">
+          <div class="eyebrow eyebrow-chip reveal"><i></i>Portfolio</div>
+          <h2 class="section-title line-reveal"><span>Selected Work</span></h2>
+        </div>
+        <ul class="work-grid">
+          <li class="reveal" style="--delay:0ms"><a href="#aster" class="work-card">
+            <div class="work-meta"><span>Branding — 2025</span><i><svg><use href="#arrow-up-right"/></svg></i></div>
+            <div class="work-mark"><svg><use href="#logo-mark"/></svg><sup>®</sup></div>
+            <div class="work-copy"><h3>Aster Labs</h3><p>A complete identity and go-to-market system for a fast-moving research startup.</p><div><span>Branding</span><span>Strategy</span><span>Design</span></div></div>
+          </a></li>
+          <li class="reveal" style="--delay:90ms"><a href="#nova" class="work-card">
+            <div class="work-meta"><span>Product — 2024</span><i><svg><use href="#arrow-up-right"/></svg></i></div>
+            <div class="work-mark"><svg><use href="#logo-mark"/></svg><sup>®</sup></div>
+            <div class="work-copy"><h3>Nova Finance</h3><p>A finance platform reimagined — clear data, calm interfaces, and effortless flows.</p><div><span>Product Design</span><span>Web App</span><span>QA</span></div></div>
+          </a></li>
+          <li class="reveal" style="--delay:180ms"><a href="#helio" class="work-card">
+            <div class="work-meta"><span>Identity — 2023</span><i><svg><use href="#arrow-up-right"/></svg></i></div>
+            <div class="work-mark"><svg><use href="#logo-mark"/></svg><sup>®</sup></div>
+            <div class="work-copy"><h3>Helio Studio</h3><p>A bold visual identity and art direction system built to scale across every surface.</p><div><span>Brand Identity</span><span>Art Direction</span></div></div>
+          </a></li>
+          <li class="reveal" style="--delay:270ms"><a href="#pulse" class="work-card">
+            <div class="work-meta"><span>Mobile — 2023</span><i><svg><use href="#arrow-up-right"/></svg></i></div>
+            <div class="work-mark"><svg><use href="#logo-mark"/></svg><sup>®</sup></div>
+            <div class="work-copy"><h3>Pulse Health</h3><p>A wellness app grounded in research, shipped end to end from concept to release.</p><div><span>Mobile App</span><span>UX Research</span><span>Development</span></div></div>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="shell services-inner">
+        <div class="eyebrow reveal"><i></i>Services</div>
+        <h2 class="section-title line-reveal"><span>What we do best</span></h2>
+        <ul class="service-list">
+          <li class="reveal" style="--delay:0ms" id="development"><a href="#development"><span>01</span><h3>Software Development</h3><p>Scalable web &amp; mobile products built to last.</p><i><svg><use href="#arrow-up-right"/></svg></i></a></li>
+          <li class="reveal" style="--delay:80ms" id="design"><a href="#design"><span>02</span><h3>Product Design</h3><p>Interfaces that feel effortless and look sharp.</p><i><svg><use href="#arrow-up-right"/></svg></i></a></li>
+          <li class="reveal" style="--delay:160ms" id="qa"><a href="#qa"><span>03</span><h3>Quality Assurance</h3><p>Rigorous testing for flawless, confident releases.</p><i><svg><use href="#arrow-up-right"/></svg></i></a></li>
+          <li class="reveal" style="--delay:240ms" id="consulting"><a href="#consulting"><span>04</span><h3>Consulting</h3><p>Strategy and direction for ambitious teams.</p><i><svg><use href="#arrow-up-right"/></svg></i></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="stats-section" aria-label="Studio statistics">
+      <div class="shell stats-wrap">
+        <div class="stats-panel reveal">
+          <div class="eyebrow eyebrow-light"><i></i>By the numbers</div>
+          <h2 class="line-reveal"><span>Proof in the work, not the words.</span></h2>
+          <ul>
+            <li class="reveal" style="--delay:0ms"><strong><b class="stat-number" data-value="150">0</b>+</strong><span>Projects delivered</span></li>
+            <li class="reveal" style="--delay:90ms"><strong><b class="stat-number" data-value="98">0</b>%</strong><span>Client retention</span></li>
+            <li class="reveal" style="--delay:180ms"><strong><b class="stat-number" data-value="12">0</b></strong><span>Years of craft</span></li>
+            <li class="reveal" style="--delay:270ms"><strong><b class="stat-number" data-value="40">0</b>+</strong><span>Team members</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="careers">
+    <div class="footer-watermark">CODEMIKE</div>
+    <div class="shell footer-inner">
+      <div class="footer-cta">
+        <h2 class="line-reveal"><span>Have a project in mind?</span><span>Let's get to work.</span></h2>
+        <button class="pill pill-light open-contact"><span>Start a project</span><i><svg><use href="#arrow-up-right"/></svg></i></button>
+      </div>
+      <div class="footer-columns">
+        <div class="footer-brand"><a class="brand scroll-link" href="#home" data-target="home"><svg><use href="#logo-mark"/></svg><span>CodeMike</span></a><p>An independent studio crafting brands, products, and the systems that connect them.</p></div>
+        <div><h3>Company</h3><ul><li><a class="scroll-link" href="#about" data-target="about">About</a></li><li><a href="#careers">Careers</a></li><li><a href="#partners">Partners</a></li><li><button class="open-contact">Contact</button></li></ul></div>
+        <div><h3>Services</h3><ul><li><a href="#development">Development</a></li><li><a href="#design">Design</a></li><li><a href="#qa">Quality Assurance</a></li><li><a href="#consulting">Consulting</a></li></ul></div>
+        <div><h3>Social</h3><ul><li><a href="#social">X / Twitter</a></li><li><a href="#social">Behance</a></li><li><a href="#social">Dribbble</a></li><li><a href="#social">LinkedIn</a></li></ul></div>
+      </div>
+      <div class="footer-legal"><span>© 2025 CodeMike. All rights reserved.</span><div><a href="#privacy">Privacy</a><a href="#terms">Terms</a></div></div>
+    </div>
+  </footer>
+
+  <div class="nav-menu" id="nav-menu" aria-hidden="true">
+    <div class="shell nav-top"><div class="brand"><svg><use href="#logo-mark"/></svg><span>CodeMike</span></div><button id="menu-close"><svg><use href="#close"/></svg>Close</button></div>
+    <nav class="shell overlay-nav" aria-label="Menu navigation"><ul>
+      <li><button class="scroll-link" data-target="home"><small>01</small><span>Home</span></button></li>
+      <li><button class="scroll-link" data-target="works"><small>02</small><span>Work</span></button></li>
+      <li><button class="scroll-link" data-target="services"><small>03</small><span>Services</span></button></li>
+      <li><button class="scroll-link" data-target="about"><small>04</small><span>Studio</span></button></li>
+      <li><button class="scroll-link" data-target="careers"><small>05</small><span>Careers</span></button></li>
+      <li><button class="open-contact"><small>06</small><span>Contact</span></button></li>
+    </ul></nav>
+    <div class="shell nav-bottom"><span>Local time — <b class="live-time">9:41am</b></span><button class="open-contact">Start a project →</button></div>
+  </div>
+
+  <div class="request-modal" id="request-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-panel" tabindex="-1">
+      <button class="modal-close" id="modal-close" aria-label="Close request form"><svg><use href="#close"/></svg></button>
+      <div class="modal-form-state">
+        <div class="modal-heading"><div class="eyebrow"><i></i>Start a project</div><h2 id="modal-title">Tell us what you're building.</h2></div>
+        <form id="request-form">
+          <label>Name<input type="text" name="name" required placeholder="Your name" autocomplete="name"></label>
+          <label>Email<input type="email" name="email" required placeholder="you@company.com" autocomplete="email"></label>
+          <label>Project<textarea name="project" rows="4" required placeholder="A few words about your project, timeline, and budget."></textarea></label>
+          <div class="form-bottom"><p>We reply within one business day.</p><button class="pill pill-dark" type="submit"><span id="submit-label">Send request</span><i><svg><use href="#arrow-up-right"/></svg></i></button></div>
+        </form>
+      </div>
+      <div class="modal-success" hidden>
+        <div><svg><use href="#logo-mark"/></svg></div><h2>Request received</h2><p>Thanks for reaching out — we'll get back to you within one business day.</p><button class="pill pill-dark" id="success-close"><span>Close</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script type="importmap">{"imports":{"lenis":"https://unpkg.com/lenis@1.3.23/dist/lenis.mjs"}}</script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
