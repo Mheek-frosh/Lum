@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
-import { extname, join, normalize } from 'node:path';
+import { extname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
@@ -15,15 +15,32 @@ const mime = {
   '.webp': 'image/webp'
 };
 
+function resolveFile(pathname) {
+  const parts = pathname.replace(/^\/+/, '').split('/').filter(Boolean);
+  if (parts.length === 0) parts.push('index.html');
+
+  const file = parts[0] === 'assets'
+    ? resolve(root, 'public', ...parts)
+    : resolve(root, ...parts);
+
+  const rel = relative(root, file);
+  if (!rel || rel.startsWith('..') || rel.split(sep).includes('..')) {
+    throw new Error('Invalid path');
+  }
+
+  return file;
+}
+
 createServer(async (request, response) => {
   try {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
-    const relative = normalize(pathname).replace(/^([/\\])+/, '') || 'index.html';
-    let file = join(root, relative);
-    if (!file.startsWith(root)) throw new Error('Invalid path');
+    let file = resolveFile(pathname);
     if ((await stat(file)).isDirectory()) file = join(file, 'index.html');
     const body = await readFile(file);
-    response.writeHead(200, { 'Content-Type': mime[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
+    response.writeHead(200, {
+      'Content-Type': mime[extname(file)] || 'application/octet-stream',
+      'Cache-Control': 'no-cache'
+    });
     response.end(body);
   } catch {
     response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });

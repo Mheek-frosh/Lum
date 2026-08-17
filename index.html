@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./src/css/styles.css">
 </head>
 <body>
   <svg class="svg-sprite" aria-hidden="true">
@@ -63,7 +63,7 @@
   <main id="main">
     <section class="hero" id="home">
       <div class="liquid-reveal" id="liquid-reveal">
-        <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/lumora-e8b711fc68/hero/after.jpg" alt="A minimal architectural interior" fetchpriority="high">
+        <img src="/assets/images/codewithmike.png" alt="CodeWithMike portfolio hero design" fetchpriority="high">
         <canvas id="liquid-canvas" aria-hidden="true"></canvas>
       </div>
       <div class="hero-vignette"></div>
@@ -162,25 +162,25 @@
           <h2 class="section-title line-reveal"><span>Selected Work</span></h2>
         </div>
         <ul class="work-grid">
-          <li class="reveal" style="--delay:0ms"><a href="#aster" class="work-card">
-            <div class="work-meta"><span>Branding — 2025</span><i><svg><use href="#arrow-up-right"/></svg></i></div>
-            <div class="work-mark"><svg><use href="#logo-mark"/></svg><sup>®</sup></div>
-            <div class="work-copy"><h3>Aster Labs</h3><p>A complete identity and go-to-market system for a fast-moving research startup.</p><div><span>Branding</span><span>Strategy</span><span>Design</span></div></div>
+          <li class="reveal" style="--delay:0ms"><a href="#manga-motors" class="work-card work-card--image">
+            <img class="work-thumb" src="/assets/images/manga-motors.png" alt="Manga Motors luxury car dealership website">
+            <div class="work-meta"><span>Automotive — 2025</span><i><svg><use href="#arrow-up-right"/></svg></i></div>
+            <div class="work-copy"><h3>Manga Motors</h3><p>A high-contrast luxury car dealership experience with inventory search and bold brand presence.</p><div><span>Web Design</span><span>UI/UX</span><span>Development</span></div></div>
           </a></li>
-          <li class="reveal" style="--delay:90ms"><a href="#nova" class="work-card">
-            <div class="work-meta"><span>Product — 2024</span><i><svg><use href="#arrow-up-right"/></svg></i></div>
-            <div class="work-mark"><svg><use href="#logo-mark"/></svg><sup>®</sup></div>
-            <div class="work-copy"><h3>Nova Finance</h3><p>A finance platform reimagined — clear data, calm interfaces, and effortless flows.</p><div><span>Product Design</span><span>Web App</span><span>QA</span></div></div>
+          <li class="reveal" style="--delay:90ms"><a href="#ile-furniture" class="work-card work-card--image">
+            <img class="work-thumb" src="/assets/images/ile-furniture.png" alt="ILẸ inaugural furniture collection website">
+            <div class="work-meta"><span>E-commerce — 2026</span><i><svg><use href="#arrow-up-right"/></svg></i></div>
+            <div class="work-copy"><h3>ILẸ Furniture</h3><p>An inaugural collection storefront where heritage craft meets modern e-commerce.</p><div><span>Product Design</span><span>E-commerce</span><span>Brand</span></div></div>
           </a></li>
-          <li class="reveal" style="--delay:180ms"><a href="#helio" class="work-card">
-            <div class="work-meta"><span>Identity — 2023</span><i><svg><use href="#arrow-up-right"/></svg></i></div>
-            <div class="work-mark"><svg><use href="#logo-mark"/></svg><sup>®</sup></div>
-            <div class="work-copy"><h3>Helio Studio</h3><p>A bold visual identity and art direction system built to scale across every surface.</p><div><span>Brand Identity</span><span>Art Direction</span></div></div>
+          <li class="reveal" style="--delay:180ms"><a href="#codewithmike" class="work-card work-card--image">
+            <img class="work-thumb" src="/assets/images/codewithmike.png" alt="CodeWithMike developer portfolio website">
+            <div class="work-meta"><span>Portfolio — 2025</span><i><svg><use href="#arrow-up-right"/></svg></i></div>
+            <div class="work-copy"><h3>CodeWithMike</h3><p>A creative developer portfolio with immersive hero visuals and a bold personal brand.</p><div><span>Portfolio</span><span>3D Design</span><span>Frontend</span></div></div>
           </a></li>
-          <li class="reveal" style="--delay:270ms"><a href="#pulse" class="work-card">
-            <div class="work-meta"><span>Mobile — 2023</span><i><svg><use href="#arrow-up-right"/></svg></i></div>
-            <div class="work-mark"><svg><use href="#logo-mark"/></svg><sup>®</sup></div>
-            <div class="work-copy"><h3>Pulse Health</h3><p>A wellness app grounded in research, shipped end to end from concept to release.</p><div><span>Mobile App</span><span>UX Research</span><span>Development</span></div></div>
+          <li class="reveal" style="--delay:270ms"><a href="#biomusclepilates" class="work-card work-card--image">
+            <img class="work-thumb" src="/assets/images/biomusclepilates.png" alt="Biomusclepilates studio landing page">
+            <div class="work-meta"><span>Wellness — 2025</span><i><svg><use href="#arrow-up-right"/></svg></i></div>
+            <div class="work-copy"><h3>Biomusclepilates</h3><p>A movement studio landing page focused on alignment, core strength, and session booking.</p><div><span>Landing Page</span><span>Brand</span><span>Web Design</span></div></div>
           </a></li>
         </ul>
       </div>
@@ -264,6 +264,6 @@
   </div>
 
   <script type="importmap">{"imports":{"lenis":"https://unpkg.com/lenis@1.3.23/dist/lenis.mjs"}}</script>
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./src/js/app.js"></script>
 </body>
 </html>
