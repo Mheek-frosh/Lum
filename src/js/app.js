@@ -313,7 +313,8 @@ function initLiquidReveal() {
   const brush = document.createElement('canvas');
   const brushContext = brush.getContext('2d');
   const source = new Image();
-  source.src = '/assets/images/biomusclepilates.png';
+  source.crossOrigin = 'anonymous';
+  source.src = 'https://api.getlayers.ai/storage/v1/object/public/public/assets/lumora-e8b711fc68/hero/before.jpg';
 
   const brushRadius = 143;
   const decay = 0.016;

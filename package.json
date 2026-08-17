@@ -1,9 +1,9 @@
 {
-  "name": "codemike-studio",
+  "name": "codewithmike",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "CodeMike independent design and engineering studio website",
+  "description": "codewithmike freelance software developer website",
   "scripts": {
     "start": "node server.mjs",
     "dev": "node server.mjs"

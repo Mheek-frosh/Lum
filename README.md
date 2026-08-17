@@ -1,6 +1,6 @@
-# CodeMike
+# codewithmike
 
-A complete, responsive CodeMike design and engineering studio website.
+Freelance software developer site for shipping websites, web apps, and product interfaces.
 
 ## Run locally
 
