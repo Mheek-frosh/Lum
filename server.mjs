@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const port = Number(process.env.PORT || 4173);
+// Serve the small set of assets used by this static portfolio without a framework.
 const mime = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -19,6 +20,7 @@ function resolveFile(pathname) {
   const parts = pathname.replace(/^\/+/, '').split('/').filter(Boolean);
   if (parts.length === 0) parts.push('index.html');
 
+  // Public assets live outside the project root path used by the HTML document.
   const file = parts[0] === 'assets'
     ? resolve(root, 'public', ...parts)
     : resolve(root, ...parts);
@@ -31,6 +33,7 @@ function resolveFile(pathname) {
   return file;
 }
 
+// Return files directly and keep missing or unsafe paths out of the server response.
 createServer(async (request, response) => {
   try {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);

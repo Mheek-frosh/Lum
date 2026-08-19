@@ -18,6 +18,7 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Keep the page at the top while the loader and entrance animation are active.
 window.scrollTo(0, 0);
 const lenis = new Lenis({ smoothWheel: true });
 let scrollEnabled = true;
@@ -69,7 +70,7 @@ function smoothScrollTo(id) {
   setTimeout(() => { scrollEnabled = true; }, 100);
 }
 
-/* Loader */
+/* Loader: lock scrolling until the initial entrance animation is complete. */
 stopScroll();
 const loader = $('#page-loader');
 const loaderFill = $('#loader-fill');
@@ -111,7 +112,7 @@ function finishLoader() {
 
 window.addEventListener('load', runLoader, { once: true });
 
-/* Live clock */
+/* Live clock: update every visible clock/date pair from the visitor's timezone. */
 const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 function updateClock() {
   const now = new Date();
@@ -124,7 +125,7 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 1000);
 
-/* Reveal observers */
+/* Reveal observers: animate sections once when they enter the viewport. */
 function prepareWordReveal(element) {
   const words = [];
   let index = 0;
@@ -158,7 +159,7 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
 
 $$('.reveal, .line-reveal, .word-reveal').forEach((element) => revealObserver.observe(element));
 
-/* Menu and modal */
+/* Menu and modal: share scroll locking and return focus to the triggering control. */
 const menu = $('#nav-menu');
 const menuOpen = $('#menu-open');
 const menuClose = $('#menu-close');
@@ -248,7 +249,7 @@ requestForm.addEventListener('submit', (event) => {
   }, 700);
 });
 
-/* Hero mini carousel */
+/* Hero mini carousel: replace the copy while preserving the existing control layout. */
 const carouselItems = [
   { caption: 'Conversion design', title: 'Crafted to convert.' },
   { caption: 'Engineering', title: 'Built to scale.' },
@@ -284,7 +285,7 @@ $('#carousel-prev').addEventListener('click', (event) => { event.stopPropagation
 $('#carousel-next').addEventListener('click', (event) => { event.stopPropagation(); moveCarousel(1); });
 $('#hero-card').addEventListener('click', () => moveCarousel(1));
 
-/* Scroll-driven stats */
+/* Scroll-driven stats: throttle DOM updates to roughly 30 frames per second. */
 let lastStatsUpdate = 0;
 function updateStats(now = performance.now()) {
   if (now - lastStatsUpdate < 30) return;
@@ -302,7 +303,7 @@ window.addEventListener('scroll', () => updateStats(), { passive: true });
 window.addEventListener('resize', () => updateStats(), { passive: true });
 updateStats();
 
-/* Cursor-painted before/after hero */
+/* Cursor-painted before/after hero: reveal the loaded image through a fading canvas mask. */
 function initLiquidReveal() {
   if (reducedMotion) return;
   const container = $('#liquid-reveal');

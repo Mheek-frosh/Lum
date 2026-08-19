@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./src/css/styles.css">
 </head>
 <body>
+  <!-- Reusable inline SVG icons used throughout the page. -->
   <svg class="svg-sprite" aria-hidden="true">
     <symbol id="logo-mark" viewBox="0 0 48 48"><path fill="currentColor" d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></symbol>
     <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
@@ -25,6 +26,7 @@
 
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- Initial loading state; app.js removes this after the page is ready. -->
   <div class="page-loader" id="page-loader" aria-live="polite">
     <div class="loader-center">
       <div class="loader-brand"><svg><use href="#logo-mark"/></svg><span>codewithmike</span></div>
@@ -36,6 +38,7 @@
     </div>
   </div>
 
+  <!-- Site navigation and live local-time indicator. -->
   <header class="site-header intro-reveal" style="--intro-delay:150ms">
     <div class="shell header-inner">
       <button class="brand scroll-link" data-target="home" aria-label="codewithmike, back to top">
@@ -60,6 +63,7 @@
   </header>
 
   <main id="main">
+    <!-- Hero introduction with the interactive before/after image reveal. -->
     <section class="hero" id="home">
       <div class="liquid-reveal" id="liquid-reveal">
         <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/lumora-e8b711fc68/hero/after.jpg" alt="A minimal architectural interior" fetchpriority="high">
@@ -124,6 +128,7 @@
       </div>
     </section>
 
+    <!-- Short introduction and social links. -->
     <section class="about" id="about">
       <div class="shell about-grid">
         <div class="about-visual">
@@ -154,6 +159,7 @@
       </ul>
     </section>
 
+    <!-- Selected projects and the services offered below them. -->
     <section class="portfolio" id="works">
       <div class="shell portfolio-inner">
         <div class="portfolio-heading">
@@ -198,6 +204,7 @@
       </div>
     </section>
 
+    <!-- Animated proof points, updated as the section enters the viewport. -->
     <section class="stats-section" aria-label="Freelance statistics">
       <div class="shell stats-wrap">
         <div class="stats-panel reveal">
@@ -214,6 +221,7 @@
     </section>
   </main>
 
+  <!-- Contact call to action, navigation, and legal links. -->
   <footer class="site-footer" id="contact">
     <div class="footer-watermark">codewithmike</div>
     <div class="shell footer-inner">
@@ -231,6 +239,7 @@
     </div>
   </footer>
 
+  <!-- Full-screen mobile navigation overlay. -->
   <div class="nav-menu" id="nav-menu" aria-hidden="true">
     <div class="shell nav-top"><div class="brand"><svg><use href="#logo-mark"/></svg><span>codewithmike</span></div><button id="menu-close"><svg><use href="#close"/></svg>Close</button></div>
     <nav class="shell overlay-nav" aria-label="Menu navigation"><ul>
@@ -243,6 +252,7 @@
     <div class="shell nav-bottom"><span>Local time — <b class="live-time">9:41am</b></span><button class="open-contact">Start a project →</button></div>
   </div>
 
+  <!-- Contact form and its success state share the same modal panel. -->
   <div class="request-modal" id="request-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
     <div class="modal-panel" tabindex="-1">
       <button class="modal-close" id="modal-close" aria-label="Close request form"><svg><use href="#close"/></svg></button>
