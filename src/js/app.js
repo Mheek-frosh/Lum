@@ -49,6 +49,8 @@ function startScroll() {
 }
 
 function applyAdaptiveGrid() {
+  // Above the desktop breakpoint, scale rem units gradually instead of letting
+  // the layout grow at the same rate as the viewport.
   const FONT_BASE = 16;
   const baseWidth = 1920;
   const coef = 0.6666;
@@ -132,6 +134,7 @@ function prepareWordReveal(element) {
   const childNodes = [...element.childNodes];
   element.innerHTML = '';
   childNodes.forEach((node) => {
+    // Element children contain the muted phrase; bare text remains prominent.
     const muted = node.nodeType === Node.ELEMENT_NODE;
     const text = node.textContent.trim();
     if (!text) return;
@@ -220,6 +223,7 @@ modal.addEventListener('click', (event) => { if (event.target === modal) closeMo
 
 $$('.open-contact').forEach((button) => button.addEventListener('click', () => {
   if (menu.classList.contains('open')) {
+    // Preserve the scroll lock while one overlay transitions into the other.
     closeMenu(false);
     setTimeout(openModal, 260);
   } else openModal();
@@ -272,6 +276,7 @@ function moveCarousel(step) {
     carouselDots.forEach((dot, i) => dot.classList.toggle('active', i === next));
     carouselSlot.style.transition = 'none';
     carouselSlot.style.transform = `translateY(${step > 0 ? '14px' : '-14px'})`;
+    // Two frames ensure the browser commits the reset before animating it.
     requestAnimationFrame(() => requestAnimationFrame(() => {
       carouselSlot.style.transition = '';
       carouselSlot.style.transform = '';
@@ -295,6 +300,7 @@ function updateStats(now = performance.now()) {
     const item = number.closest('li');
     const rect = item.getBoundingClientRect();
     const distance = viewport / 2 + rect.height / 2;
+    // Reach the configured total as the item's center approaches mid-viewport.
     const progress = Math.max(0, Math.min(1, (viewport - rect.top) / distance));
     number.textContent = String(Math.round(progress * Number(number.dataset.value)));
   });
@@ -347,6 +353,7 @@ function initLiquidReveal() {
 
   function drawCover() {
     coverContext.clearRect(0, 0, cover.width, cover.height);
+    // Match object-fit: cover so the painted layer aligns with the hero image.
     const scale = Math.max(cover.width / source.naturalWidth, cover.height / source.naturalHeight);
     const width = source.naturalWidth * scale;
     const height = source.naturalHeight * scale;
@@ -363,6 +370,7 @@ function initLiquidReveal() {
     gradient.addColorStop(1, 'rgba(255,255,255,0)');
     brushContext.fillStyle = gradient;
     brushContext.fillRect(0, 0, diameter, diameter);
+    // Clip the source image to the soft circular brush before stamping it.
     brushContext.globalCompositeOperation = 'source-in';
     brushContext.drawImage(cover, x - center, y - center, diameter, diameter, 0, 0, diameter, diameter);
     context.globalCompositeOperation = 'source-over';
@@ -397,6 +405,7 @@ function initLiquidReveal() {
     else idle += 1;
     if (idle <= fadeFrames) {
       const fade = drawing ? decay : Math.min(decay + idle * .004, .5);
+      // destination-out erases the previous stamps, producing a fading trail.
       context.globalCompositeOperation = 'destination-out';
       context.fillStyle = `rgba(0,0,0,${fade})`;
       context.fillRect(0, 0, canvas.width, canvas.height);

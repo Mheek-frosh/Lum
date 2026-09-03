@@ -26,6 +26,7 @@ function resolveFile(pathname) {
     : resolve(root, ...parts);
 
   const rel = relative(root, file);
+  // Reject traversal attempts after resolving the requested path to disk.
   if (!rel || rel.startsWith('..') || rel.split(sep).includes('..')) {
     throw new Error('Invalid path');
   }
